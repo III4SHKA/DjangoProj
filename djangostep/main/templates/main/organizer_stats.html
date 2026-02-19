@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Статистика організаторів – EventPlanner</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/styleStats.css' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav class="nav">
+      <a class="btn btn-outline" href="{% url 'index' %}">Головна</a>
+      <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <h2 class="page-title">Скільки подій у кожного організатора</h2>
+
+  {% if rows %}
+    <div class="events-list">
+      {% for r in rows %}
+        <div class="event-card">
+          <div class="event-info">
+            <h3>{{ r.organizer__username }}</h3>
+            <p><strong>Подій:</strong> {{ r.events_count }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-events">Немає даних.</p>
+  {% endif %}
+
+</main>
+
+</body>
+</html>

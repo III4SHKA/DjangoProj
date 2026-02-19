@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.title }} – EventPlanner</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/styleDetail.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+        <h1 class="logo">EventPlanner</h1>
+        <nav class="nav">
+            <a class="btn btn-outline" href="{% url 'index' %}">Головна</a>
+            {% if user.is_authenticated %}
+                <a class="btn btn-outline" href="{% url 'my_events' %}">Мої події</a>
+                <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+            {% else %}
+                <a class="btn btn-primary" href="{% url 'login' %}">Увійти</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="event-card">
+
+        <!-- LEFT -->
+        <div class="event-media">
+            {% if event.image %}
+                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+            {% elif event.image_url %}
+                <img src="{{ event.image_url }}" alt="{{ event.title }}">
+            {% else %}
+                <div class="image-placeholder"></div>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT -->
+        <div class="event-info">
+            <h1 class="event-title">{{ event.title }}</h1>
+
+            <div class="event-meta">
+                <div><span>Дата:</span> {{ event.date|date:"d M Y H:i" }}</div>
+                <div><span>Локація:</span> {{ event.location }}</div>
+                <div><span>Вільні місця:</span> {{ event.seats_free }}</div>
+            </div>
+
+            <p class="event-description">
+                {{ event.description }}
+            </p>
+
+            <div class="event-actions">
+                {% if user.is_authenticated %}
+                    {% if ticket %}
+                        <div class="status success">
+                            Ви зареєстровані
+                        </div>
+
+                        {% if ticket.pdf_file %}
+                            <a class="btn btn-primary" href="{{ ticket.pdf_file.url }}">
+                                Завантажити квиток (PDF)
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        {% if event.is_registration_open and event.seats_free > 0 %}
+                            <form method="post" action="{% url 'book_ticket' event.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-primary" type="submit">
+                                    Забронювати місце
+                                </button>
+                            </form>
+                        {% else %}
+                            <div class="status danger">
+                                Реєстрацію закрито або місць немає
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                {% else %}
+                    <div class="status info">
+                        Увійдіть, щоб зареєструватися
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if can_manage_event %}
+                <div class="admin-panel">
+                    <a href="{% url 'edit_event' event.id %}" class="btn btn-outline">
+                        Редагувати
+                    </a>
+
+                    <form method="post" action="{% url 'close_registration' event.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-outline" type="submit"
+                                {% if not event.is_registration_open %}disabled{% endif %}>
+                            Закрити реєстрацію
+                        </button>
+                    </form>
+
+                    <a href="{% url 'participants' event.id %}" class="btn btn-outline">
+                        Учасники
+                    </a>
+
+                    {% if user.is_superuser %}
+                        <form method="post" action="{% url 'delete_event' event.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-danger" type="submit">
+                                Видалити подію
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

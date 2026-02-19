@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Додати подію – EventPlanner</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/styleAdd.css' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav class="nav">
+      <a class="btn btn-outline" href="{% url 'index' %}">Головна</a>
+      <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="edit-card">
+    <h2 class="page-title">Додати нову подію</h2>
+
+    <form method="post" enctype="multipart/form-data" class="edit-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Додати подію</button>
+        <a href="{% url 'index' %}" class="btn btn-outline">Скасувати</a>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+</body>
+</html>

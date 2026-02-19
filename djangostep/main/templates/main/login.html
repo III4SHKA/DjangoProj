@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Вхід – EventPlanner</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/styleLogin.css' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav class="nav">
+      <a class="btn btn-outline" href="javascript:history.back()">Назад</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="edit-card">
+    <h2 class="page-title">Вхід</h2>
+
+    {% if form.non_field_errors %}
+      <div class="status danger">
+        {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="edit-form">
+      {% csrf_token %}
+
+      <p>
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        {% if form.username.errors %}<span class="status danger">{{ form.username.errors }}</span>{% endif %}
+      </p>
+
+      <p>
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        {% if form.password.errors %}<span class="status danger">{{ form.password.errors }}</span>{% endif %}
+      </p>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Увійти</button>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+</body>
+</html>

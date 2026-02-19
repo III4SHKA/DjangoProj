@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявки менеджерів – EventPlanner</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/styleManage.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+        <h1 class="logo">EventPlanner</h1>
+        <nav class="nav">
+            <a class="btn btn-outline" href="{% url 'index' %}">Головна</a>
+            <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <h2 class="page-title">Заявки на менеджера</h2>
+
+    {% if pending %}
+        <div class="events-list">
+            {% for p in pending %}
+                <div class="event-card">
+                    <div class="event-info">
+                        <h3>{{ p.full_name|default:p.user.username }}</h3>
+                        <p><strong>Email:</strong> {{ p.user.email|default:p.user.username }}</p>
+
+                        <div class="form-actions">
+                            <form method="post" action="{% url 'approve_manager' p.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-primary" type="submit">Одобрити</button>
+                            </form>
+
+                            <form method="post" action="{% url 'reject_manager' p.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-outline" type="submit">Відхилити</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-events">Немає заявок.</p>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

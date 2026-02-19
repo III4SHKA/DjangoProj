@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>EventPlanner</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+        <h1 class="logo">EventPlanner</h1>
+
+        <nav class="nav">
+            {% if user.is_authenticated %}
+                <a class="btn btn-nav" href="{% url 'my_events' %}">Мої події</a>
+
+                {% if user.is_superuser %}
+                    <a class="btn btn-nav" href="{% url 'manager_requests' %}">Заявки</a>
+                {% endif %}
+
+                <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+            {% else %}
+                <a class="btn btn-outline" href="{% url 'login' %}">Увійти</a>
+                <a class="btn btn-primary" href="{% url 'register' %}">Реєстрація</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="search-section">
+        <form method="get" class="search-form">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Пошук подій">
+            <button type="submit" class="btn btn-primary">Пошук</button>
+        </form>
+    </section>
+
+    <section class="filters">
+        <form method="get" class="filter-form">
+            <input type="date" name="date" value="{{ date_filter }}">
+            <input type="text" name="location" value="{{ location_filter }}" placeholder="Локація">
+            <button type="submit" class="btn btn-primary">Фільтр</button>
+            <a href="{% url 'index' %}" class="btn btn-outline">Скинути</a>
+        </form>
+
+        {% if can_add_event %}
+            <a href="{% url 'add_event' %}" class="btn btn-success add-event">
+                Додати подію
+            </a>
+        {% endif %}
+    </section>
+
+    {% if events %}
+        <p class="events-count">Знайдено подій: {{ events.count }}</p>
+
+        <section class="events-grid">
+            {% for event in events %}
+                <div class="event-card">
+
+                    {% if event.image_url %}
+                        <img src="{{ event.image_url }}" alt="{{ event.title }}" class="event-image">
+                    {% else %}
+                        <div class="event-image placeholder"></div>
+                    {% endif %}
+
+                    <div class="event-content">
+                        <h2 class="event-title">{{ event.title }}</h2>
+
+                        <p class="event-meta">
+                            {{ event.date|date:"d M Y H:i" }} · {{ event.location }}
+                        </p>
+
+                        <div class="event-actions">
+                            <a href="{% url 'event_detail' event.id %}" class="btn btn-primary btn-sm">
+                                Детальніше
+                            </a>
+
+                            {% if user.is_superuser %}
+                                <form method="post" action="{% url 'delete_event' event.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="no-events">Подій поки немає</p>
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    <p>© {{ now|date:"Y" }} EventPlanner</p>
+</footer>
+
+</body>
+</html>

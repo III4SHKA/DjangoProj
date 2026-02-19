@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Заплановані – EventPlanner</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/styleEvent.css' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav class="nav">
+      <a class="btn btn-outline" href="{% url 'index' %}">Головна</a>
+      <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <h2 class="page-title">Заплановані (мої реєстрації)</h2>
+
+  {% if tickets %}
+    <div class="events-list">
+      {% for t in tickets %}
+        <div class="event-card">
+
+          {% if t.event.image %}
+            <img class="event-image" src="{{ t.event.image.url }}" alt="{{ t.event.title }}">
+          {% elif t.event.image_url %}
+            <img class="event-image" src="{{ t.event.image_url }}" alt="{{ t.event.title }}">
+          {% else %}
+            <div class="event-image placeholder"></div>
+          {% endif %}
+
+          <div class="event-info">
+            <h3>{{ t.event.title }}</h3>
+            <p><strong>Дата:</strong> {{ t.event.date|date:"d M Y H:i" }}</p>
+            <p><strong>Локація:</strong> {{ t.event.location }}</p>
+
+            <div class="form-actions">
+              {% if t.pdf_file %}
+                <a class="btn btn-primary" href="{{ t.pdf_file.url }}">⬇️ PDF квиток</a>
+              {% endif %}
+
+              <form method="post" action="{% url 'remove_ticket' t.event.id %}">
+                {% csrf_token %}
+                <button class="btn btn-outline" type="submit">Скасувати</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-events">Поки що нічого не заплановано.</p>
+  {% endif %}
+
+</main>
+
+</body>
+</html>

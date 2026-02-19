@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Редагувати {{ event.title }} – EventPlanner</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/styleEdit.css' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav class="nav">
+      <a class="btn btn-outline" href="{% url 'index' %}">Головна</a>
+      <a class="btn btn-outline" href="{% url 'event_detail' event.id %}">Назад</a>
+      <a class="btn btn-outline" href="{% url 'logout' %}">Вийти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="edit-card">
+    <h2 class="page-title">Редагувати подію</h2>
+    <p class="page-subtitle">{{ event.title }}</p>
+
+    <form method="post" enctype="multipart/form-data" class="edit-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Зберегти зміни</button>
+        <a href="{% url 'event_detail' event.id %}" class="btn btn-outline">Скасувати</a>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+</body>
+</html>

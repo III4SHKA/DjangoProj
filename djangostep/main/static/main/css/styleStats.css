@@ -1,0 +1,126 @@
+:root {
+    --bg: #0f1115;
+    --bg-soft: #161a22;
+    --card: #1c2230;
+    --text: #e6e8ee;
+    --muted: #9aa4bf;
+    --primary: #5c7cfa;
+    --danger: #fa5252;
+    --border: #2a3042;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* LAYOUT */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+.header {
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    gap: 6px;
+}
+
+.nav a {
+    color: var(--text);
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--card);
+}
+
+/* MAIN */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+/* TITLE */
+.page-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* EVENTS LIST */
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* CARD */
+.event-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+/* EVENT INFO */
+.event-info h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.event-info p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* NO EVENTS */
+.no-events {
+    font-size: 16px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+}

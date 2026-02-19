@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Учасники - {{ event.title }}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/stylePart.css' %}">
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav>
+      <a class="btn btn-details" href="{% url 'event_detail' event.id %}">Назад</a>
+      <a class="btn btn-login" href="{% url 'logout' %}">Вийти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h2>Учасники: {{ event.title }}</h2>
+
+  {% if tickets %}
+    <div class="events-list">
+      {% for t in tickets %}
+        <div class="event-card">
+          <div class="event-info">
+            <h2>{{ t.user.profile.full_name|default:t.user.username }}</h2>
+            <p><strong>Email:</strong> {{ t.user.email|default:t.user.username }}</p>
+            <p><strong>Час реєстрації:</strong> {{ t.created_at|date:"d M Y H:i" }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-events">Учасників поки немає.</p>
+  {% endif %}
+</main>
+</body>
+</html>

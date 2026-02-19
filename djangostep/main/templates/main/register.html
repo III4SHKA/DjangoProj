@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Реєстрація – EventPlanner</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'main/css/styleRegist.css' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <h1 class="logo">EventPlanner</h1>
+    <nav class="nav">
+      <a class="btn btn-outline" href="javascript:history.back()">Назад</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="edit-card">
+    <h2 class="page-title">Реєстрація</h2>
+
+    {% if form.non_field_errors %}
+      <div class="status danger">
+        {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="edit-form" novalidate>
+      {% csrf_token %}
+
+      <p>
+        {{ form.full_name.label_tag }}
+        {{ form.full_name }}
+        {% if form.full_name.errors %}<span class="status danger">{{ form.full_name.errors }}</span>{% endif %}
+      </p>
+
+      <p>
+        {{ form.email.label_tag }}
+        {{ form.email }}
+        {% if form.email.errors %}<span class="status danger">{{ form.email.errors }}</span>{% endif %}
+      </p>
+
+      <p>
+        {{ form.password1.label_tag }}
+        {{ form.password1 }}
+        {% if form.password1.errors %}<span class="status danger">{{ form.password1.errors }}</span>{% endif %}
+      </p>
+
+      <p>
+        {{ form.password2.label_tag }}
+        {{ form.password2 }}
+        {% if form.password2.errors %}<span class="status danger">{{ form.password2.errors }}</span>{% endif %}
+      </p>
+
+      <p class="checkbox-field">
+        {{ form.request_manager }} {{ form.request_manager.label_tag }}
+      </p>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Створити акаунт</button>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+</body>
+</html>
